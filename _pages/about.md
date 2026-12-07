@@ -63,7 +63,7 @@ I view mathematical structure not as an auxiliary tool, but as an organizing pri
 <ul class="timeline-list timeline-list--talks">
   <li><span class="timeline-list__date">November 2025</span><span>“TopInG: Topologically Interpretable Graph Learning via Persistent Rationale Filtration,” Conference on Topological Data Analysis: Recent Developments and Applications, University of Missouri.</span></li>
   <li><span class="timeline-list__date">October 2024</span><span>“Understanding through Shape of Data: Topological Data Analysis for Interpretable AI,” Management Science and Information Systems Department Colloquium, Rutgers University.</span></li>
-  <li><span class="timeline-list__date">November 2023</span><span>“Multiparameter Persistence and Its Applications,” Theory Seminar, Department of Computer Science, Rutgers University.</span></li>
+  <li><span class="timeline-list__date">October 2023</span><span>“Exploring the Shape of Data with Persistence Module and Topological Stable Representation,” Rutgers/DIMACS Theory of Computing Seminar, Rutgers University.</span></li>
   <li><span class="timeline-list__date">July 2020</span><span>“Generalized Persistence Algorithm for Decomposing Multiparameter Persistence Modules,” Applied Algebraic Topology Network Seminar.</span></li>
 </ul>
 
