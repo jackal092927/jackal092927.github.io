@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Cheng Xin - Academic CV</title>
+<title>Cheng Xin - Academic CV - December 6, 2026</title>
 <style>
   :root {
     --color-text: #09090b;
@@ -120,26 +120,6 @@
     white-space: nowrap;
   }
 
-  /* Skills table */
-  .skills-grid {
-    display: grid;
-    gap: 0.6rem;
-  }
-
-  .skill-row {
-    display: grid;
-    grid-template-columns: 8rem 1fr;
-    gap: 0.5rem;
-    align-items: start;
-  }
-
-  .skill-label {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--color-text);
-    padding-top: 0.15rem;
-  }
-
   /* Experience entries */
   .entry { margin-bottom: 1rem; }
   .entry:last-child { margin-bottom: 0; }
@@ -209,35 +189,12 @@
     border-radius: 2px;
   }
 
-  /* Education */
-  .edu-entry {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 0.35rem;
-  }
-
-  .edu-entry .degree {
-    font-size: 0.88rem;
-    font-weight: 600;
-  }
-
-  .edu-entry .school {
-    font-weight: 400;
+  .venue.venue-review {
+    font-weight: 500;
     color: var(--color-muted);
-  }
-
-  .edu-entry .year {
-    font-size: 0.78rem;
-    font-family: var(--font-mono);
-    color: var(--color-muted);
-  }
-
-  .edu-detail {
-    font-size: 0.78rem;
-    color: var(--color-muted);
-    margin-left: 0.5rem;
-    margin-bottom: 0.5rem;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    padding: 0.05rem 0.3rem;
   }
 
   /* Publications */
@@ -266,7 +223,7 @@
     color: var(--color-muted);
   }
 
-  /* Honors */
+  /* Honors / lines */
   .honor {
     font-size: 0.82rem;
     margin-bottom: 0.2rem;
@@ -302,6 +259,7 @@
     color: var(--color-muted);
     font-style: italic;
     margin-top: 0.5rem;
+    margin-bottom: 0.75rem;
   }
 
   /* Footer */
@@ -314,7 +272,26 @@
   }
 
   /* Print styles */
-  @page { size: A4; margin: 12mm; }
+  @page {
+    size: letter;
+    margin: 12mm;
+    @bottom-left {
+      content: "Cheng Xin · Curriculum Vitae · Updated December 6, 2026";
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--color-muted);
+      vertical-align: top;
+      padding-top: 5pt;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--color-muted);
+      vertical-align: top;
+      padding-top: 5pt;
+    }
+  }
   @media print {
     html { font-size: 18px; }
     h2, h3 { break-after: avoid; }
@@ -342,12 +319,10 @@
   @media (max-width: 600px) {
     .page { margin: 0; border-radius: 0; padding: 1.5rem; }
     .entry-header { flex-direction: column; gap: 0; }
-    .skill-row { grid-template-columns: 1fr; gap: 0.2rem; }
     .ref-grid { grid-template-columns: 1fr; }
-    .edu-entry { flex-direction: column; gap: 0; }
   }
 
-  /* Bibliography detail and pagination: retain the September HTML template. */
+  /* Bibliography detail and pagination */
   .pub { margin-bottom: 0.3rem; }
   .pub-id { font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-muted); }
   .pub .title { text-decoration: none; }
@@ -367,39 +342,49 @@
 
   /* Larger type with proportionate print spacing. */
   @media print {
-    body { line-height: 1.45; }
-    .header { margin-bottom: 18px; }
+    body { line-height: 1.44; }
+    .header { margin-bottom: 16px; }
     .header .links { gap: 8px; margin-top: 8px; }
-    section { margin-bottom: 14px; }
-    section > h2 { margin-bottom: 9px; padding-bottom: 4px; }
-    .entry { margin-bottom: 10px; }
+    section { margin-bottom: 13px; }
+    section > h2 { margin-bottom: 8px; padding-bottom: 4px; }
+    .entry { margin-bottom: 9px; }
     .entry-header { gap: 8px; margin-bottom: 2px; }
-    .entry-meta { margin-bottom: 4px; }
-    .entry li { line-height: 1.45; margin-bottom: 2px; }
-    .summary { line-height: 1.5; }
-    .pub { line-height: 1.4; margin-bottom: 6px; }
-    .talk { line-height: 1.4; margin-bottom: 5px; }
+    .entry-meta { margin-bottom: 3px; }
+    .entry li { line-height: 1.43; margin-bottom: 2px; }
+    .summary { line-height: 1.48; }
+    .pub { line-height: 1.38; margin-bottom: 5.5px; }
+    .talk { line-height: 1.38; margin-bottom: 4.5px; }
     .honor { margin-bottom: 4px; }
-    .teaching-course { break-inside: avoid; margin-bottom: 5px; }
-    .pub-note { margin-top: 6px; line-height: 1.4; }
+    .teaching-course { break-inside: avoid; margin-bottom: 4.5px; }
+    .pub-note { margin-top: 5px; margin-bottom: 10px; line-height: 1.38; }
     .intro-note { margin-top: 0; margin-bottom: 8px; }
     .ref-grid { gap: 12px; }
-    .version { margin-top: 18px; }
+    .version { display: none; }
   }
 
-  .pub[data-status="published"] .pub-detail { display: inline; }
+  .pub[data-status="published"] .pub-detail,
+  .pub[data-status="accepted"] .pub-detail,
+  .pub[data-status="preprint"] .pub-detail,
+  .pub[data-status="under-review"] .pub-detail { display: inline; }
 
   @media print { .teaching-section { break-inside: avoid; } }
 
   /* Allow long research-interest labels to wrap on narrow screens. */
   .research-interests .tag { max-width: 100%; white-space: normal; }
+  @media print {
+    /* Match the reference CV's superscripts without increasing the line box. */
+    sup.author-dagger-fixed {
+      line-height: 0;
+      vertical-align: super;
+    }
+  }
 </style>
 </head>
 <body>
 <div class="page" data-screen-label="Academic CV">
 <header class="header">
 <h1>Cheng Xin</h1>
-<p class="subtitle">Assistant Professor · California State University, Fresno, Department of Computer Science</p>
+<p class="subtitle">Assistant Professor · Department of Computer Science, California State University, Fresno</p>
 <div class="links">
 <a href="mailto:cxin@mail.fresnostate.edu"><svg fill="none" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="12"><rect height="16" rx="2" width="20" x="2" y="4"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg> cxin@mail.fresnostate.edu</a>
 <a href="https://jackal092927.github.io"><svg fill="none" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="12"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg> jackal092927.github.io</a>
@@ -409,22 +394,22 @@
 <section>
 <h2>Bio</h2>
 <p class="summary">
-      Cheng Xin is an Assistant Professor of Computer Science at <strong>California State University, Fresno</strong>. He received his Ph.D. in Computer Science from Purdue University under the supervision of Dr. Tamal K. Dey and was a postdoctoral researcher at Rutgers University advised by Dr. Jie Gao. His research develops <strong>trustworthy and theoretically grounded AI systems</strong> by connecting <strong>topology, geometry, algorithms, and multi-agent interaction</strong>. His work spans trustworthy and multi-agent AI, topological and geometric learning, non-Euclidean representations, 3D and video generative AI, and AI for Science, with publications in <strong>NeurIPS, ICML, CVPR, and SoCG</strong>.
+      Cheng Xin is an Assistant Professor of Computer Science at <strong>California State University, Fresno</strong>. He received his Ph.D. in Computer Science from Purdue University under the supervision of Dr. Tamal K. Dey and was a postdoctoral researcher at Rutgers University advised by Dr. Jie Gao. His research develops <strong>structure-preserving, checkable AI</strong> by connecting <strong>topology, geometry, algorithms, and multi-agent interaction</strong>, spanning interpretable graph learning, non-Euclidean representations, 3D/video evaluation, and AI for Science, with publications in <strong>NeurIPS, ICML, CVPR, SoCG, and ITCS</strong>.
     </p>
 </section>
 <section class="research-interests">
 <h2>Research Interests</h2>
 <div class="tags">
-<span class="tag">Topological and Geometric Machine Learning</span>
+<span class="tag">Geometric &amp; Non-Euclidean Learning</span>
 <span class="tag">Topological Data Analysis</span>
-<span class="tag">3D &amp; Video Generative AI and Evaluation</span>
 <span class="tag">Interpretable AI</span>
-<span class="tag">Multi-Agent Safety &amp; Society</span>
+<span class="tag">3D/Video Generation and Evaluation</span>
+<span class="tag">Multi-Agent Collaboration</span>
 <span class="tag">AI for Science</span>
 </div>
 </section>
 <section>
-<h2>Academic Appointments &amp; Education</h2>
+<h2>Academic Positions &amp; Education</h2>
 <div class="entry">
 <div class="entry-header">
 <div class="entry-title"><span class="org">California State University, Fresno</span> <span class="role" title="Department of Computer Science">Computer Science</span></div>
@@ -432,8 +417,9 @@
 </div>
 <div class="entry-meta">Assistant Professor of Computer Science</div>
 <ul>
-<li>Research on <strong>trustworthy and multi-agent AI</strong>, topological and geometric learning, and theoretical foundations for reliable learning systems</li>
+<li>Research on <strong>trustworthy and multi-agent AI</strong>, topological and geometric learning, and reliable learning systems, including physical commonsense in video and exact event inference under uncertainty [S1, S3]</li>
 <li>Teaching mathematical foundations of computer science, formal languages, and automata theory</li>
+<li>Mentoring undergraduate and graduate students in early-stage research on biomedical imaging, physical dynamics from video, and multi-agent language-model systems</li>
 </ul>
 </div>
 <div class="entry">
@@ -441,12 +427,12 @@
 <div class="entry-title"><span class="org">Rutgers University</span> <span class="role" title="Department of Computer Science">Computer Science</span></div>
 <span class="entry-date">Oct 2023 - May 2026</span>
 </div>
-<div class="entry-meta">Postdoctoral Researcher, Advisor: Prof. Jie Gao</div>
+<div class="entry-meta">Postdoctoral Researcher, Advisor: Prof. Jie Gao · Supported by NSF AI Institute (ACTION)</div>
 <ul>
-<li>Developed topological frameworks for <strong>interpretable AI</strong>: TopInG for graph learning on molecular benchmarks</li>
-<li>Developed methods for <strong>non-Euclidean representation learning</strong>: Neuc-MDS and Johnson-Lindenstrauss extensions with provable theoretical guarantees</li>
-<li>Contributed to large-scale benchmarks for <strong>3D vision and novel view synthesis</strong>: DL3DV-10K dataset</li>
-<li>Designed algorithms for <strong>multi-agent learning</strong> in social settings</li>
+<li>Developed TopInG for <strong>interpretable graph learning</strong>, using persistent homology to identify persistent rationale subgraphs and evaluating prediction and explanation quality on molecular benchmarks [P5]</li>
+<li>Developed <strong>non-Euclidean representation learning and search</strong> methods—pseudo-Euclidean MDS, non-Euclidean Johnson–Lindenstrauss extensions, and hyperbolic LSH and navigable graphs [P1, P3, P4, P6]</li>
+<li>Contributed to DL3DV-10K, a large-scale real-world scene dataset (10,510 videos) for <strong>3D vision and novel view synthesis</strong> [P8]</li>
+<li>Designed algorithms for <strong>multi-agent learning</strong> in social settings [P7]</li>
 </ul>
 </div>
 <div class="entry">
@@ -456,17 +442,17 @@
 </div>
 <div class="entry-meta">Ph.D. in Computer Science, Advisor: Prof. Tamal K. Dey</div>
 <ul>
-<li>Dissertation: Decomposition and Stability of Multiparameter Persistence Modules</li>
+<li>Dissertation: Decomposition and Stability of Multiparameter Persistence Modules [P10–P12, R5]</li>
 </ul>
 </div>
 <div class="entry">
 <div class="entry-header">
 <div class="entry-title"><span class="org">The Ohio State University</span> <span class="role" title="Department of Computer Science and Engineering">Computer Science &amp; Engineering</span></div>
-<span class="entry-date">Jan 2017 - Aug 2020</span>
+<span class="entry-date">Aug 2016 - Aug 2020</span>
 </div>
 <div class="entry-meta">Doctoral studies in Computer Science, Advisor: Prof. Tamal K. Dey</div>
 <ul>
-<li>Developed generalized persistence algorithms for multiparameter persistence modules</li>
+<li>Developed generalized persistence decomposition and 2-D bottleneck distance algorithms for multiparameter persistence modules [P11, P12]</li>
 </ul>
 </div>
 <div class="entry">
@@ -477,7 +463,7 @@
 <div class="entry-meta">M.S. in Computer Science, Advisor: Prof. Xiaolei Huang</div>
 <ul>
 <li>Thesis: Machine Learning Techniques for Cervigram Image Analysis</li>
-<li>Research Focus: Medical image analysis, machine learning applications</li>
+<li>Research Focus: Medical image analysis, machine learning applications [P13, P14]</li>
 </ul>
 </div>
 <div class="entry">
@@ -489,41 +475,58 @@
 </div>
 </section>
 <section>
-<h2>Invited Talks</h2>
+<h2>Invited &amp; Seminar Talks</h2>
+<div class="talk"><span class="talk-title">"Geometric and Topological Foundations for Scientific Structure Discovery"</span><br/><span class="talk-venue" title="ARTISAN Group Talk, Georgia Institute of Technology · Dec 2025">ARTISAN Group Talk, Georgia Institute of Technology · Dec 2025</span></div>
 <div class="talk"><span class="talk-title">"TopInG: Topologically Interpretable Graph Learning via Persistent Rationale Filtration"</span><br/><span class="talk-venue" title="Conference on Topological Data Analysis: Recent Developments and Applications, University of Missouri, November 2025">TDA Conference, University of Missouri · Nov 2025</span></div>
 <div class="talk"><span class="talk-title">"Understanding through Shape of Data: Topological Data Analysis for Interpretable AI"</span><br/><span class="talk-venue" title="Management Science and Information Systems Department Colloquium, Rutgers University, October 2024">Management Science &amp; Information Systems Colloquium, Rutgers University · Oct 2024</span></div>
+<div class="talk"><span class="talk-title">"Optimally Improving Cooperative Learning in a Social Setting"</span><br/><span class="talk-venue" title="DIMACS Workshop on Spreading on Social Networks, Rutgers University · Oct 2024">DIMACS Workshop on Spreading on Social Networks, Rutgers University · Oct 2024</span></div>
 <div class="talk"><span class="talk-title">"Exploring Representations Beyond Euclidean Geometry"</span><br/><span class="talk-venue" title="John Hopcroft Center Seminar, Shanghai Jiao Tong University, June 2024">John Hopcroft Center Seminar, Shanghai Jiao Tong University · Jun 2024</span></div>
-<div class="talk"><span class="talk-title">"Multiparameter Persistence and Its Applications"</span><br/><span class="talk-venue" title="Theory Seminar, Department of Computer Science, Rutgers University, November 2023">CS Theory Seminar, Rutgers University · Nov 2023</span></div>
+<div class="talk"><span class="talk-title">"Exploring the Shape of Data with Persistence Module and Topological Stable Representation"</span><br/><span class="talk-venue" title="Rutgers/DIMACS Theory of Computing Seminar · Oct 2023">Rutgers/DIMACS Theory of Computing Seminar · Oct 2023</span><span class="talk-venue"> | </span><span class="talk-venue" title="Computational Structural Biology research group, Duke University · Spring 2023">Structural Biology Group, Duke · Spring 2023</span><div style="line-height:1.1"><span class="talk-venue" title="Division of Computational Pathology meeting, Brigham and Women’s Hospital / Harvard Medical School · February 16, 2023">Computational Pathology Division, BWH/Harvard · Feb 2023</span><span class="talk-venue"> | </span><span class="talk-venue" title="Applied Neural Interfaces Laboratory, Florida International University · January 19, 2023">Applied Neural Interfaces Lab, FIU · Jan 2023</span></div></div>
+<div class="talk"><span class="talk-title">"Multiparameter Persistence Module"</span><br/><span class="talk-venue" title="Guest Lecture, Computational Topology for Data Analysis, Purdue University · Apr 20, 2023">Guest Lecture, Computational Topology for Data Analysis, Purdue University · Apr 20, 2023</span></div>
+<div class="talk"><span class="talk-title">"Decomposition and Stability of Multi-parameter Persistence Modules"</span><br/><span class="talk-venue" title="TDA Week, Kyoto University · Feb 2022">TDA Week, Kyoto University · Feb 2022</span></div>
+<div class="talk"><span class="talk-title">"A Generalized Algorithm for Multi-Parameter Persistence Modules"</span><br/><span class="talk-venue" title="CGTDA Seminar, Purdue University · Feb 17, 2021">CGTDA Seminar, Purdue University · Feb 17, 2021</span></div>
 <div class="talk"><span class="talk-title">"Generalized persistence algorithm for decomposing multi-parameter persistence modules"</span><br/><span class="talk-venue" title="Applied Algebraic Topology Network Seminar, July 2020">Applied Algebraic Topology Network Seminar · Jul 2020</span></div>
 </section>
-<section class="publications-start" data-screen-label="Peer-Reviewed Publications"><h2>Peer-Reviewed Publications</h2>
-<div class="pub" data-paper-id="P1" data-status="published"><span class="pub-id">[P1]</span> <span class="venue">SoCG 2026</span> <span class="authors">Soham Mukherjee, Shreyas N. Samaga, <span class="me">Cheng Xin</span>, Steve Oudot, Tamal K. Dey.</span> <a class="title" href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SoCG.2026.79">D-GRIL: End-To-End Topological Learning with 2-Parameter Persistence</a>. <span class="pub-detail" title="42nd International Symposium on Computational Geometry (SoCG). LIPIcs 367, 79:1-79:17, 2026.">LIPIcs 367, 79:1-79:17.</span></div><div class="pub" data-paper-id="P2" data-status="published"><span class="pub-id">[P2]</span> <span class="venue">SoCG 2026</span> <span class="authors">Chengyuan Deng, Jie Gao, Kevin Lu, Feng Luo, <span class="me">Cheng Xin</span>.</span> <a class="title" href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SoCG.2026.39">Locality Sensitive Hashing in Hyperbolic Space</a>. <span class="pub-detail" title="42nd International Symposium on Computational Geometry (SoCG). LIPIcs 367, 39:1-39:19, 2026.">LIPIcs 367, 39:1-39:19.</span></div><div class="pub" data-paper-id="P3" data-status="published"><span class="pub-id">[P3]</span> <span class="venue">NeurIPS 2025</span> <span class="authors">Chengyuan Deng, Jie Gao, Kevin Lu, Feng Luo, <span class="me">Cheng Xin</span><sup>†</sup>.</span> <a class="title" href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/5bd9fbb3a5a985f80c16ddd0ec1dfc43-Abstract-Conference.html">Johnson-Lindenstrauss Lemma Beyond Euclidean Geometry</a>. <span class="pub-detail" title="Advances in Neural Information Processing Systems 38 (NeurIPS), 2025.">NeurIPS 2025, vol. 38.</span></div><div class="pub" data-paper-id="P4" data-status="published"><span class="pub-id">[P4]</span> <span class="venue">ICML 2025</span> <span class="authors"><span class="me">Cheng Xin</span>, Fan Xu, Xin Ding, Jie Gao, Jiaxin Ding.</span> <a class="title" href="https://proceedings.mlr.press/v267/xin25b.html">TopInG: Topologically Interpretable Graph Learning via Persistent Rationale Filtration</a>. <span class="pub-detail" title="42nd International Conference on Machine Learning (ICML). PMLR 267:68847-68869, 2025.">ICML 2025, PMLR 267:68847-68869.</span></div><div class="pub" data-paper-id="P5" data-status="published"><span class="pub-id">[P5]</span> <span class="venue">NeurIPS 2024</span> <span class="authors">Chengyuan Deng, Jie Gao, Kevin Lu, Feng Luo, Hongbin Sun, <span class="me">Cheng Xin</span><sup>†</sup>.</span> <a class="title" href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/dc36c213f20300d1381520b0ce0c7788-Abstract-Conference.html">Neuc-MDS: Non-Euclidean Multidimensional Scaling Through Bilinear Forms</a>. <span class="pub-detail" title="Advances in Neural Information Processing Systems 37 (NeurIPS), 2024.">NeurIPS 2024, vol. 37.</span></div><div class="pub" data-paper-id="P6" data-status="published"><span class="pub-id">[P6]</span> <span class="venue">ICML 2024</span> <span class="authors">Shahrzad Haddadan, <span class="me">Cheng Xin</span>, Jie Gao.</span> <a class="title" href="https://proceedings.mlr.press/v235/haddadan24a.html">Optimally Improving Cooperative Learning in a Social Setting</a>. <span class="pub-detail" title="41st International Conference on Machine Learning (ICML). PMLR 235:17148-17188, 2024.">ICML 2024, PMLR 235:17148-17188.</span></div><div class="pub" data-paper-id="P7" data-status="published"><span class="pub-id">[P7]</span> <span class="venue">CVPR 2024</span> <span class="authors">Lu Ling, Yichen Sheng, Zhi Tu, Wentian Zhao, <span class="me">Cheng Xin</span>, Kun Wan, Lantao Yu, Qianyu Guo, Zixun Yu, Yawen Lu, Xuanmao Li, Xingpeng Sun, Rohan Ashok, Aniruddha Mukherjee, Hao Kang, Xiangrui Kong, Gang Hua, Tianyi Zhang, Bedrich Benes, Aniket Bera.</span> <a class="title" href="https://openaccess.thecvf.com/content/CVPR2024/html/Ling_DL3DV-10K_A_Large-Scale_Scene_Dataset_for_Deep_Learning-based_3D_Vision_CVPR_2024_paper.html">DL3DV-10K: A Large-Scale Scene Dataset for Deep Learning-based 3D Vision</a>. <span class="pub-detail" title="IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pp. 22160-22169, 2024.">CVPR 2024, pp. 22160-22169.</span></div><div class="pub" data-paper-id="P8" data-status="published"><span class="pub-id">[P8]</span> <span class="venue">TMLR 2024</span> <span class="authors">Simon Zhang, <span class="me">Cheng Xin</span>, Tamal K. Dey.</span> <a class="title" href="https://openreview.net/forum?id=oG65SjZNIF">Expressive Higher-Order Link Prediction through Hypergraph Symmetry Breaking</a>. <span class="pub-detail" title="Transactions on Machine Learning Research (TMLR), 2024.">TMLR, 2024.</span></div><div class="pub" data-paper-id="P9" data-status="published"><span class="pub-id">[P9]</span> <span class="venue">TAG-ML 2023</span> <span class="authors"><span class="me">Cheng Xin</span>, Soham Mukherjee, Shreyas N. Samaga, Tamal K. Dey.</span> <a class="title" href="https://proceedings.mlr.press/v221/xin23a.html">GRIL: A 2-parameter Persistence Based Vectorization for Machine Learning</a>. <span class="pub-detail" title="Proceedings of the 2nd Annual Workshop on Topology, Algebra, and Geometry in Machine Learning (TAG-ML; ICML 2023 Workshop). Proceedings of Machine Learning Research (PMLR) 221:313-333, 2023.">TAG-ML (ICML Workshop), PMLR 221:313-333, 2023.</span></div><div class="pub" data-paper-id="P10" data-status="published"><span class="pub-id">[P10]</span> <span class="venue">JACT 2022</span> <span class="authors">Tamal K. Dey, <span class="me">Cheng Xin</span><sup>†</sup>.</span> <a class="title" href="https://link.springer.com/article/10.1007/s41468-022-00087-5">Generalized persistence algorithm for decomposing multiparameter persistence modules</a>. <span class="pub-detail" title="Journal of Applied and Computational Topology 6:271-322, 2022.">J. Appl. Comput. Topol. 6:271-322, 2022.</span></div><div class="pub" data-paper-id="P11" data-status="published"><span class="pub-id">[P11]</span> <span class="venue">SoCG 2018</span> <span class="authors">Tamal K. Dey, <span class="me">Cheng Xin</span><sup>†</sup>.</span> <a class="title" href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SoCG.2018.32">Computing Bottleneck Distance for 2-D Interval Decomposable Modules</a>. <span class="pub-detail" title="34th International Symposium on Computational Geometry (SoCG). LIPIcs 99, 32:1-32:15, 2018.">SoCG 2018, LIPIcs 99, 32:1-32:15.</span></div><div class="pub" data-paper-id="P12" data-status="published"><span class="pub-id">[P12]</span> <span class="venue">Pattern Recognit. 2017</span> <span class="authors">Tao Xu, Han Zhang, <span class="me">Cheng Xin</span>, Edward Kim, L. Rodney Long, Zhiyun Xue, Sameer Antani, Xiaolei Huang.</span> <a class="title" href="https://doi.org/10.1016/j.patcog.2016.09.027">Multi-feature based benchmark for cervical dysplasia classification evaluation</a>. <span class="pub-detail" title="Pattern Recognition 63:468-475, 2017. DOI: 10.1016/j.patcog.2016.09.027.">Pattern Recognit. 63:468-475, 2017.</span></div><div class="pub" data-paper-id="P13" data-status="published"><span class="pub-id">[P13]</span> <span class="venue">MLMI 2015</span> <span class="authors">Tao Xu<sup>*</sup>, <span class="me">Cheng Xin</span><sup>*</sup>, L. Rodney Long, Sameer Antani, Zhiyun Xue, Edward Kim, Xiaolei Huang.</span> <a class="title" href="https://link.springer.com/chapter/10.1007/978-3-319-24888-2_4">A New Image Data Set and Benchmark for Cervical Dysplasia Classification Evaluation</a>. <span class="pub-detail" title="Machine Learning in Medical Imaging (MLMI 2015; MICCAI Workshop). Lecture Notes in Computer Science (LNCS) 9352, Springer, pp. 26-35, 2015. DOI: 10.1007/978-3-319-24888-2_4.">MLMI (MICCAI Workshop), Springer LNCS 9352:26-35, 2015.</span></div></section>
-<p class="pub-note">† Authors listed alphabetically.  ·  * Co-first author.</p>
-<section data-screen-label="Submitted Manuscripts"><h2>Submitted Manuscripts</h2>
-<p class="pub-note intro-note" title="Submitted manuscripts are listed separately from published papers. Linked arXiv versions refer to the same manuscripts.">ArXiv links identify preprint versions of the same manuscripts.</p>
-<div class="pub" data-paper-id="S1" data-status="submitted"><span class="pub-id">[S1]</span> <span class="venue">ICLR 2027 submission</span> <span class="authors"><span class="me">Cheng Xin</span>, Chenqi Guo.</span> <span class="title">PCBench: Physical Commonsense Benchmark for Agentic Video Evaluation and Generation</span>. <span class="pub-detail" title="Submitted to International Conference on Learning Representations (ICLR 2027), September 2026.">Submitted to ICLR 2027, Sep 2026.</span></div>
-<div class="pub" data-paper-id="S2" data-status="submitted"><span class="pub-id">[S2]</span> <span class="venue">ICLR 2027 submission</span> <span class="authors"><span class="me">Cheng Xin</span>.</span> <span class="title">The Cost of Eigenspace Restriction in Shared Attention Control</span>. <span class="pub-detail" title="Submitted to International Conference on Learning Representations (ICLR 2027), September 2026.">Submitted to ICLR 2027, Sep 2026.</span></div>
-<div class="pub" data-paper-id="S3" data-status="submitted"><span class="pub-id">[S3]</span> <span class="venue">ICLR 2027 submission</span> <span class="authors"><span class="me">Cheng Xin</span>.</span> <span class="title">Exact Minimum-Event Explanations under Localized Observation Uncertainty</span>. <span class="pub-detail" title="Submitted to International Conference on Learning Representations (ICLR 2027), September 2026.">Submitted to ICLR 2027, Sep 2026.</span></div>
-<div class="pub" data-paper-id="S4" data-status="submitted"><span class="pub-id">[S4]</span> <span class="venue">ITCS 2027 submission</span> <span class="authors">Chengyuan Deng, Jie Gao, Kuijun Liu, Kevin Lu, Feng Luo, Puheng Weng, <span class="me">Cheng Xin</span>.</span> <span class="title">Navigable Graphs for Low-Dimensional Hyperbolic Spaces</span>. <span class="pub-detail" title="Submitted to Innovations in Theoretical Computer Science Conference (ITCS 2027), September 2026.">Submitted to ITCS 2027, Sep 2026.</span></div>
-<div class="pub" data-paper-id="S5" data-status="submitted"><span class="pub-id">[S5]</span> <span class="venue">ITCS 2027 submission</span> <span class="authors"><span class="me">Cheng Xin</span>.</span> <span class="title">Quantum Query Algorithms for the Constructive Diagonal Ramsey Theorem</span>. <span class="pub-detail" title="Submitted to Innovations in Theoretical Computer Science Conference (ITCS 2027), September 2026. arXiv:2609.05812 . Public preprint of this manuscript.">Submitted to ITCS 2027, Sep 2026. <a class="paper-link" href="https://arxiv.org/abs/2609.05812">arXiv:2609.05812</a><span class="pub-status"> (preprint).</span></span></div>
-<div class="pub" data-paper-id="S6" data-status="submitted"><span class="pub-id">[S6]</span> <span class="venue">ITCS 2027 submission</span> <span class="authors"><span class="me">Cheng Xin</span>.</span> <span class="title">Quantum Query Complexity of Persistence Statistics in Graph Zigzags</span>. <span class="pub-detail" title="Submitted to Innovations in Theoretical Computer Science Conference (ITCS 2027), September 2026. arXiv:2609.05813 . Public preprint of this manuscript.">Submitted to ITCS 2027, Sep 2026. <a class="paper-link" href="https://arxiv.org/abs/2609.05813">arXiv:2609.05813</a><span class="pub-status"> (preprint).</span></span></div>
-<div class="pub" data-paper-id="S7" data-status="submitted"><span class="pub-id">[S7]</span> <span class="venue">ITCS 2027 submission</span> <span class="authors"><span class="me">Cheng Xin</span>.</span> <span class="title">Exact Kernel Transfer to Clique Complexes and the Hardness of Normalized Persistence</span>. <span class="pub-detail" title="Submitted to Innovations in Theoretical Computer Science Conference (ITCS 2027), September 2026. arXiv:2610.00075 . Public preprint of this manuscript.">Submitted to ITCS 2027, Sep 2026. <a class="paper-link" href="https://arxiv.org/abs/2610.00075">arXiv:2610.00075</a><span class="pub-status"> (preprint).</span></span></div>
+<section class="publications-start" data-screen-label="Peer-Reviewed Work"><h2>Peer-Reviewed Work</h2>
+<div class="pub" data-paper-id="P1" data-status="accepted"><span class="pub-id">[P1]</span> <span class="venue">ITCS 2027</span> <span class="authors">Chengyuan Deng, Jie Gao, Kuijun Liu, Kevin Lu, Feng Luo, Puheng Weng, <span class="me">Cheng Xin</span><sup class="author-dagger-fixed">†</sup>.</span> <span class="title">Navigable Graphs for Low-Dimensional Hyperbolic Spaces</span>. <span class="pub-detail" title="Accepted on November 6, 2026; not yet published in proceedings.">Accepted. <a class="paper-link" href="https://arxiv.org/abs/2610.24874">arXiv:2610.24874</a>.</span></div>
+<div class="pub" data-paper-id="P2" data-status="published"><span class="pub-id">[P2]</span> <span class="venue">SoCG 2026</span> <span class="authors">Soham Mukherjee<sup class="author-dagger-fixed">*</sup>, Shreyas N. Samaga<sup class="author-dagger-fixed">*</sup>, <span class="me">Cheng Xin</span>, Steve Oudot, Tamal K. Dey.</span> <a class="title" href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SoCG.2026.79">D-GRIL: End-To-End Topological Learning with 2-Parameter Persistence</a>. <span class="pub-detail" title="42nd International Symposium on Computational Geometry (SoCG). LIPIcs 367, 79:1-79:17, 2026.">LIPIcs 367, 79:1-79:17. <a class="paper-link" href="https://arxiv.org/abs/2406.07100">arXiv:2406.07100</a>.</span></div>
+<div class="pub" data-paper-id="P3" data-status="published"><span class="pub-id">[P3]</span> <span class="venue">SoCG 2026</span> <span class="authors">Chengyuan Deng, Jie Gao, Kevin Lu, Feng Luo, <span class="me">Cheng Xin</span><sup class="author-dagger-fixed">†</sup>.</span> <a class="title" href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SoCG.2026.39">Locality Sensitive Hashing in Hyperbolic Space</a>. <span class="pub-detail" title="42nd International Symposium on Computational Geometry (SoCG). LIPIcs 367, 39:1-39:19, 2026.">LIPIcs 367, 39:1-39:19. <a class="paper-link" href="https://arxiv.org/abs/2603.19724">arXiv:2603.19724</a>.</span></div>
+<div class="pub" data-paper-id="P4" data-status="published"><span class="pub-id">[P4]</span> <span class="venue">NeurIPS 2025</span> <span class="authors">Chengyuan Deng, Jie Gao, Kevin Lu, Feng Luo, <span class="me">Cheng Xin</span><sup class="author-dagger-fixed">†</sup>.</span> <a class="title" href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/5bd9fbb3a5a985f80c16ddd0ec1dfc43-Abstract-Conference.html">Johnson-Lindenstrauss Lemma Beyond Euclidean Geometry</a>. <span class="pub-detail" title="Advances in Neural Information Processing Systems 38 (NeurIPS), 2025.">NeurIPS 2025, vol. 38. <a class="paper-link" href="https://arxiv.org/abs/2510.22401">arXiv:2510.22401</a>.</span></div>
+<div class="pub" data-paper-id="P5" data-status="published"><span class="pub-id">[P5]</span> <span class="venue">ICML 2025</span> <span class="authors"><span class="me">Cheng Xin</span><sup class="author-dagger-fixed">*‡</sup>, Fan Xu<sup class="author-dagger-fixed">*</sup>, Xin Ding, Jie Gao, Jiaxin Ding<sup class="author-dagger-fixed">‡</sup>.</span> <a class="title" href="https://proceedings.mlr.press/v267/xin25b.html">TopInG: Topologically Interpretable Graph Learning via Persistent Rationale Filtration</a>. <span class="pub-detail" title="42nd International Conference on Machine Learning (ICML). PMLR 267:68847-68869, 2025.">ICML 2025, PMLR 267:68847-68869. <a class="paper-link" href="https://arxiv.org/abs/2510.05102">arXiv:2510.05102</a>.</span></div>
+<div class="pub" data-paper-id="P6" data-status="published"><span class="pub-id">[P6]</span> <span class="venue">NeurIPS 2024</span> <span class="authors">Chengyuan Deng, Jie Gao, Kevin Lu, Feng Luo, Hongbin Sun, <span class="me">Cheng Xin</span><sup class="author-dagger-fixed">†</sup>.</span> <a class="title" href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/dc36c213f20300d1381520b0ce0c7788-Abstract-Conference.html">Neuc-MDS: Non-Euclidean Multidimensional Scaling Through Bilinear Forms</a>. <span class="pub-detail" title="Advances in Neural Information Processing Systems 37 (NeurIPS), 2024.">NeurIPS 2024, vol. 37. <a class="paper-link" href="https://arxiv.org/abs/2411.10889">arXiv:2411.10889</a>.</span></div>
+<div class="pub" data-paper-id="P7" data-status="published"><span class="pub-id">[P7]</span> <span class="venue">ICML 2024</span> <span class="authors">Shahrzad Haddadan, <span class="me">Cheng Xin</span>, Jie Gao.</span> <a class="title" href="https://proceedings.mlr.press/v235/haddadan24a.html">Optimally Improving Cooperative Learning in a Social Setting</a>. <span class="pub-detail" title="41st International Conference on Machine Learning (ICML). PMLR 235:17148-17188, 2024.">ICML 2024, PMLR 235:17148-17188. <a class="paper-link" href="https://arxiv.org/abs/2405.20808">arXiv:2405.20808</a>.</span></div>
+<div class="pub" data-paper-id="P8" data-status="published"><span class="pub-id">[P8]</span> <span class="venue">CVPR 2024</span> <span class="authors">Lu Ling<sup class="author-dagger-fixed">*</sup>, Yichen Sheng<sup class="author-dagger-fixed">*</sup>, Zhi Tu, Wentian Zhao, <span class="me">Cheng Xin</span>, Kun Wan, Lantao Yu, Qianyu Guo, Zixun Yu, Yawen Lu, Xuanmao Li, Xingpeng Sun, Rohan Ashok, Aniruddha Mukherjee, Hao Kang, Xiangrui Kong, Gang Hua, Tianyi Zhang, Bedrich Benes, Aniket Bera.</span> <a class="title" href="https://openaccess.thecvf.com/content/CVPR2024/html/Ling_DL3DV-10K_A_Large-Scale_Scene_Dataset_for_Deep_Learning-based_3D_Vision_CVPR_2024_paper.html">DL3DV-10K: A Large-Scale Scene Dataset for Deep Learning-based 3D Vision</a>. <span class="pub-detail" title="IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pp. 22160-22169, 2024.">CVPR 2024, pp. 22160-22169. <a class="paper-link" href="https://arxiv.org/abs/2312.16256">arXiv:2312.16256</a>.</span></div>
+<div class="pub" data-paper-id="P9" data-status="published"><span class="pub-id">[P9]</span> <span class="venue">TMLR 2024</span> <span class="authors">Simon Zhang, <span class="me">Cheng Xin</span>, Tamal K. Dey.</span> <a class="title" href="https://openreview.net/forum?id=oG65SjZNIF">Expressive Higher-Order Link Prediction through Hypergraph Symmetry Breaking</a>. <span class="pub-detail" title="Transactions on Machine Learning Research (TMLR), 2024.">TMLR, 2024. <a class="paper-link" href="https://arxiv.org/abs/2402.11339">arXiv:2402.11339</a>.</span></div>
+<div class="pub" data-paper-id="P10" data-status="published"><span class="pub-id">[P10]</span> <span class="venue">TAG-ML 2023</span> <span class="authors"><span class="me">Cheng Xin</span><sup class="author-dagger-fixed">*</sup>, Soham Mukherjee<sup class="author-dagger-fixed">*</sup>, Shreyas N. Samaga, Tamal K. Dey.</span> <a class="title" href="https://proceedings.mlr.press/v221/xin23a.html">GRIL: A 2-parameter Persistence Based Vectorization for Machine Learning</a>. <span class="pub-detail" title="Proceedings of the 2nd Annual Workshop on Topology, Algebra, and Geometry in Machine Learning (TAG-ML; ICML 2023 Workshop), Oral Presentation. PMLR 221:313-333, 2023.">TAG-ML (ICML Workshop, Oral), PMLR 221:313-333, 2023. <a class="paper-link" href="https://arxiv.org/abs/2304.04970">arXiv:2304.04970</a>.</span></div>
+<div class="pub" data-paper-id="P11" data-status="published"><span class="pub-id">[P11]</span> <span class="venue">JACT 2022</span> <span class="authors">Tamal K. Dey, <span class="me">Cheng Xin</span><sup class="author-dagger-fixed">†</sup>.</span> <a class="title" href="https://link.springer.com/article/10.1007/s41468-022-00087-5">Generalized persistence algorithm for decomposing multiparameter persistence modules</a>. <span class="pub-detail" title="Journal of Applied and Computational Topology 6:271-322, 2022.">J. Appl. Comput. Topol. 6:271-322, 2022. <a class="paper-link" href="https://arxiv.org/abs/1904.03766">arXiv:1904.03766</a>.</span></div>
+<div class="pub" data-paper-id="P12" data-status="published"><span class="pub-id">[P12]</span> <span class="venue">SoCG 2018</span> <span class="authors">Tamal K. Dey, <span class="me">Cheng Xin</span><sup class="author-dagger-fixed">†</sup>.</span> <a class="title" href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SoCG.2018.32">Computing Bottleneck Distance for 2-D Interval Decomposable Modules</a>. <span class="pub-detail" title="34th International Symposium on Computational Geometry (SoCG). LIPIcs 99, 32:1-32:15, 2018.">SoCG 2018, LIPIcs 99, 32:1-32:15. <a class="paper-link" href="https://arxiv.org/abs/1803.02869">arXiv:1803.02869</a>.</span></div>
+<div class="pub" data-paper-id="P13" data-status="published"><span class="pub-id">[P13]</span> <span class="venue">Pattern Recognit. 2017</span> <span class="authors">Tao Xu, Han Zhang, <span class="me">Cheng Xin</span>, Edward Kim, L. Rodney Long, Zhiyun Xue, Sameer Antani, Xiaolei Huang.</span> <a class="title" href="https://doi.org/10.1016/j.patcog.2016.09.027">Multi-feature based benchmark for cervical dysplasia classification evaluation</a>. <span class="pub-detail" title="Pattern Recognition 63:468-475, 2017. DOI: 10.1016/j.patcog.2016.09.027.">Pattern Recognit. 63:468-475, 2017.</span></div>
+<div class="pub" data-paper-id="P14" data-status="published"><span class="pub-id">[P14]</span> <span class="venue">MLMI 2015</span> <span class="authors">Tao Xu<sup class="author-dagger-fixed">*</sup>, <span class="me">Cheng Xin</span><sup class="author-dagger-fixed">*</sup>, L. Rodney Long, Sameer Antani, Zhiyun Xue, Edward Kim, Xiaolei Huang.</span> <a class="title" href="https://link.springer.com/chapter/10.1007/978-3-319-24888-2_4">A New Image Data Set and Benchmark for Cervical Dysplasia Classification Evaluation</a>. <span class="pub-detail" title="Machine Learning in Medical Imaging (MLMI 2015; MICCAI Workshop). Lecture Notes in Computer Science (LNCS) 9352, Springer, pp. 26-35, 2015. DOI: 10.1007/978-3-319-24888-2_4.">MLMI (MICCAI Workshop), Springer LNCS 9352:26-35, 2015.</span></div></section>
+<p class="pub-note">† Authors listed alphabetically.  ·  * Co-first author.  ·  ‡ Corresponding author.</p>
+<section data-screen-label="Preprints"><h2>Preprints</h2>
+<div class="pub" data-paper-id="R1" data-status="preprint"><span class="pub-id">[R1]</span> <span class="venue">Preprint 2026</span> <span class="authors"><span class="me">Cheng Xin</span>.</span> <span class="title">Exact Kernel Transfer to Clique Complexes and the Hardness of Normalized Persistence</span>. <span class="pub-detail"><a class="paper-link" href="https://arxiv.org/abs/2610.00075">arXiv:2610.00075</a>.</span></div>
+<div class="pub" data-paper-id="R2" data-status="preprint"><span class="pub-id">[R2]</span> <span class="venue">Preprint 2026</span> <span class="authors"><span class="me">Cheng Xin</span>.</span> <span class="title">Quantum Query Complexity of Persistence Statistics in Graph Zigzags</span>. <span class="pub-detail"><a class="paper-link" href="https://arxiv.org/abs/2609.05813">arXiv:2609.05813</a>.</span></div>
+<div class="pub" data-paper-id="R3" data-status="preprint"><span class="pub-id">[R3]</span> <span class="venue">Preprint 2026</span> <span class="authors"><span class="me">Cheng Xin</span>.</span> <span class="title">Quantum Query Algorithms for the Constructive Diagonal Ramsey Theorem</span>. <span class="pub-detail"><a class="paper-link" href="https://arxiv.org/abs/2609.05812">arXiv:2609.05812</a>.</span></div>
+<div class="pub" data-paper-id="R4" data-status="preprint"><span class="pub-id">[R4]</span> <span class="venue">Preprint 2024</span> <span class="authors">Tamal K. Dey, <span class="me">Cheng Xin</span><sup class="author-dagger-fixed">†</sup>.</span> <span class="title">Computing Generalized Ranks of Persistence Modules via Unfolding to Zigzag Modules</span>. <span class="pub-detail"><a class="paper-link" href="https://arxiv.org/abs/2403.08110">arXiv:2403.08110</a>.</span></div>
+<div class="pub" data-paper-id="R5" data-status="preprint"><span class="pub-id">[R5]</span> <span class="venue">Preprint 2021</span> <span class="authors">Tamal K. Dey, <span class="me">Cheng Xin</span><sup class="author-dagger-fixed">†</sup>.</span> <span class="title">Rectangular Approximation and Stability of 2-parameter Persistence Modules</span>. <span class="pub-detail" title="arXiv preprint, 2021. arXiv:2108.07429 ."><a class="paper-link" href="https://arxiv.org/abs/2108.07429">arXiv:2108.07429</a>.</span></div>
 </section>
-<section data-screen-label="Other Preprint"><h2>Other Preprint</h2>
-<div class="pub" data-paper-id="R1" data-status="preprint"><span class="pub-id">[R1]</span> <span class="venue">Preprint 2021</span> <span class="authors">Tamal K. Dey, <span class="me">Cheng Xin</span><sup>†</sup>.</span> <span class="title">Rectangular Approximation and Stability of 2-parameter Persistence Modules</span>. <span class="pub-detail" title="arXiv preprint, 2021. arXiv:2108.07429 .">Preprint, 2021. <a class="paper-link" href="https://arxiv.org/abs/2108.07429">arXiv:2108.07429</a>.</span></div>
+<section data-screen-label="Manuscripts Under Review" style="break-before: page;"><h2>Manuscripts Under Review</h2>
+<div class="pub" data-paper-id="S1" data-status="under-review"><span class="pub-id">[S1]</span> <span class="venue venue-review">Under Review</span> <span class="authors"><span class="me">Cheng Xin</span>, Chenqi Guo.</span> <span class="title">PCBench: Physical Commonsense Benchmark for Agentic Video Evaluation and Generation</span>.</div>
+<div class="pub" data-paper-id="S2" data-status="under-review"><span class="pub-id">[S2]</span> <span class="venue venue-review">Under Review</span> <span class="authors"><span class="me">Cheng Xin</span>.</span> <span class="title">The Cost of Eigenspace Restriction in Shared Attention Control</span>.</div>
+<div class="pub" data-paper-id="S3" data-status="under-review"><span class="pub-id">[S3]</span> <span class="venue venue-review">Under Review</span> <span class="authors"><span class="me">Cheng Xin</span>.</span> <span class="title">Exact Minimum-Event Explanations under Localized Observation Uncertainty</span>.</div>
 </section>
 <section class="teaching-section" data-screen-label="Teaching Experience">
 <h2>Teaching Experience</h2>
-<div class="teaching-course"><div class="honor" title="Instructor , CSCI 60: Foundations of Computer Science, California State University, Fresno, Fall 2026 (ongoing)."><strong>Instructor</strong>, CSCI 60: Foundations of Computer Science, Fresno State · Fall 2026.</div><div class="honor" title="Developed lecture notes, slides, and assessments on sets, propositional logic, conditionals, and inference.">Developed notes, slides, and assessments on sets, logic, and inference.</div></div>
-<div class="teaching-course"><div class="honor" title="Instructor , CSCI 119: Introduction to Formal Languages and Automata, California State University, Fresno, Fall 2026 (ongoing)."><strong>Instructor</strong>, CSCI 119: Formal Languages &amp; Automata, Fresno State · Fall 2026.</div><div class="honor" title="Developed DFA lessons, proof-based problem sets, tagged PDF handouts, and LaTeX submission templates.">Developed DFA lessons, proof-based problem sets, tagged PDFs, and LaTeX templates.</div></div>
+<div class="teaching-course"><div class="honor" title="Instructor , CSCI 60: Foundations of Computer Science, California State University, Fresno, Fall 2026 (ongoing)."><strong>Instructor</strong>, CSCI 60: Foundations of Computer Science, Fresno State · Fall 2026.</div></div>
+<div class="teaching-course"><div class="honor" title="Instructor , CSCI 119: Introduction to Formal Languages and Automata, California State University, Fresno, Fall 2026 (ongoing)."><strong>Instructor</strong>, CSCI 119: Introduction to Formal Languages and Automata, Fresno State · Fall 2026.</div></div>
 <div class="honor" title="Lecturer , CS 513: Design and Analysis of Algorithms (graduate course, 45 students), Rutgers University, Fall 2025."><strong>Lecturer</strong>, CS 513: Algorithms, Rutgers (graduate; 45 students) · Fall 2025.</div>
-<div class="honor" title="Teaching Assistant , Data Structures and Algorithms (undergraduate, 200 students), Spring 2023."><strong>TA</strong>, Data Structures &amp; Algorithms (undergrad; 200 students) · Spring 2023.</div>
-<div class="honor" title="Teaching Assistant , Computational Geometry (graduate, 30 students), Fall 2020."><strong>TA</strong>, Computational Geometry (graduate; 30 students) · Fall 2020.</div>
+<div class="honor" title="Teaching Assistant , Data Structures and Algorithms (undergraduate, 200 students), Purdue University, Spring 2023."><strong>TA</strong>, Data Structures &amp; Algorithms, Purdue (undergrad; 200 students) · Spring 2023.</div>
+<div class="honor" title="Teaching Assistant , Computational Geometry (graduate, 30 students), Purdue University, Fall 2020."><strong>TA</strong>, Computational Geometry, Purdue (graduate; 30 students) · Fall 2020.</div>
 </section>
 <section data-screen-label="Professional Service"><h2>Professional Service</h2>
-<div class="honor"><strong>Area Chair</strong>, 2nd Annual Conference on Topology, Algebra, and Geometry in Data Science (TAG-DS 2026), August 2026.</div>
-<div class="honor"><strong>Reviewer</strong>, ICLR 2027 (review service in 2026).</div>
-<div class="honor"><strong>Reviewer</strong>, ICML, NeurIPS, SoCG.</div>
+<div class="honor"><strong>Area Chair</strong>, 2nd Annual Conference on Topology, Algebra, and Geometry in Data Science, August 2026.</div>
+<div class="honor"><strong>Conference Reviewer</strong>, ICLR, ICML, NeurIPS, SoCG, and ATMCS.</div>
+<div class="honor"><strong>Journal Reviewer</strong>, ACM Transactions on Sensor Networks and Journal of Computational Geometry.</div>
 </section>
 <section data-screen-label="Industrial Experience">
 <h2>Industrial Experience</h2>
@@ -555,22 +558,22 @@
 <div class="ref-grid">
 <div class="ref-card">
 <div class="name">Dr. Tamal K. Dey</div>
-<div class="ref-title">Professor, Computer Science, Purdue University</div>
+<div class="ref-title">Professor, Computer Science<br/>Purdue University</div>
 <div class="email">tamaldey@purdue.edu</div>
 </div>
 <div class="ref-card">
 <div class="name">Dr. Jie Gao</div>
-<div class="ref-title">Professor, Computer Science, Rutgers University</div>
+<div class="ref-title">Professor, Computer Science<br/>Rutgers University</div>
 <div class="email">jg1555@cs.rutgers.edu</div>
 </div>
 <div class="ref-card">
 <div class="name">Dr. Feng Luo</div>
-<div class="ref-title">Professor, Mathematics, Rutgers University</div>
+<div class="ref-title">Distinguished Professor, Mathematics<br/>Rutgers University</div>
 <div class="email">fluo@math.rutgers.edu</div>
 </div>
 </div>
 </section>
-<div class="version">Updated October 18, 2026</div>
+<footer class="version">Updated December 6, 2026</footer>
 </div>
 </body>
 </html>
